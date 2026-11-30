@@ -1,0 +1,33 @@
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+
+# Training data
+data = {
+    'Temperature': [20, 25, 30, 35, 40, 22, 32, 38],
+    'Humidity': [40, 50, 60, 70, 80, 45, 65, 75],
+    'Cooling': [0, 0, 1, 1, 1, 0, 1, 1]
+}
+
+df = pd.DataFrame(data)
+
+# Input and output
+X = df[['Temperature', 'Humidity']]
+y = df['Cooling']
+
+# Train AI model
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+# Get user input
+temp = float(input("Enter building temperature: "))
+humidity = float(input("Enter humidity: "))
+
+# Prediction
+result = model.predict([[temp, humidity]])
+
+if result[0] == 1:
+    print("Cooling System: ON")
+else:
+    print("Cooling System: OFF")
+
+print("Smart Building Prediction Completed")
